@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseline: clean up Windows for gaming</title>
+<meta name="description" content="A small, open source app that cleans up Windows 10 and 11 and sets it up for games.">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--bg:#fff;--fg:#1c1f20;--soft:#5d6567;--line:#dde1e1;--act:#1f5c63;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1f2122;--fg:#eceeee;--soft:#a3abad;--line:#383c3d;--act:#8cc7ce;--on:#14282b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:72px 24px}
+h1{font-size:40px;line-height:1.15;margin:0 0 12px;font-weight:600}
+p{margin:0 0 16px}
+.soft{color:var(--soft);font-size:14px}
+a{color:var(--act)}
+.get{display:inline-block;background:var(--act);color:var(--on);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:3px;margin:16px 0 8px}
+a:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);margin:40px 0}
+h2{font-size:18px;margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Baseline</h1>
+  <p>Cleans up Windows 10 and 11 and sets it up for games. It asks first, shows each change before making it, and lets you put settings back.</p>
+  <a class="get" id="get" href="#">Download for Windows</a>
+  <p class="soft">64-bit. Free and open source. <a id="code" href="#">Source code</a></p>
+  <img src="permissions.png" alt="Baseline asking which parts of the PC it may look at">
+  <h2>Before you run it</h2>
+  <p>This is an early version. Keep the restore point switched on. Removed desktop programs and deleted files can't be brought back by Undo.</p>
+  <p>The file is not code-signed, so Windows SmartScreen will warn you. Choose <b>More info</b>, then <b>Run anyway</b>, but only for a copy you downloaded here or from the project's Releases page.</p>
+</main>
+<script>
+// Works out the repository from the GitHub Pages address, so no username needs to be typed in.
+var owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1] || location.hostname;
+var home = 'https://github.com/' + owner + '/' + repo;
+document.getElementById('code').href = home;
+document.getElementById('get').href = home + '/releases/latest/download/Baseline.exe';
+</script>
+</body>
+</html>

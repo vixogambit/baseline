@@ -1,0 +1,4 @@
+dist/
+*.pfx
+*.snk
+.env
